@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gloock&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="preload" as="image" href="../commun/img/parasol-champ.jpg" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="preload" as="image" href="../commun/video/balancoire-etang.jpg" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <a class="saut" href="#collection">Aller au contenu</a>
@@ -29,8 +29,10 @@
 <main id="haut">
 <section class="heros" data-diapo>
   <div class="heros-fond" aria-hidden="true">
+    <video class="vue" data-vue muted loop playsinline preload="auto" poster="../commun/video/balancoire-etang.jpg"><source src="../commun/video/balancoire-etang-m.mp4" media="(max-width: 700px)" type="video/mp4"><source src="../commun/video/balancoire-etang.mp4" type="video/mp4"></video>
     <div class="vue" data-vue style="background-image:url(../commun/img/parasol-champ.jpg)"></div>
     <div class="vue" data-vue style="background-image:url(../commun/img/suspendue-grange.jpg)"></div>
+    <video class="vue" data-vue muted loop playsinline preload="none" poster="../commun/video/balancoire-pierre.jpg"><source src="../commun/video/balancoire-pierre-m.mp4" media="(max-width: 700px)" type="video/mp4"><source src="../commun/video/balancoire-pierre.mp4" type="video/mp4"></video>
     <div class="vue" data-vue style="background-image:url(../commun/img/adirondack-cloture.jpg);background-position:70% 50%"></div>
     <div class="vue" data-vue style="background-image:url(../commun/img/patio-foyer.jpg)"></div>
   </div>
@@ -48,6 +50,7 @@
     <li><strong>Notre scierie</strong><span>Le cèdre est scié chez nous</span></li>
     <li><strong>3 marchés</strong><span>Canada, États-Unis et Europe</span></li>
   </ul>
+  <span class="heros-ambiance">Image d’ambiance</span>
 </section>
 
 <section class="bande-wrap" aria-label="Photos de nos meubles">
@@ -149,8 +152,8 @@
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="../commun/catalogue.js?v=10"></script>
-<script src="../commun/commun.js?v=10"></script>
+<script src="../commun/catalogue.js?v=12"></script>
+<script src="../commun/commun.js?v=12"></script>
 <script>
 (function(){ if(!window.L) return;
   var c=L.map('carte',{scrollWheelZoom:false,dragging:!('ontouchstart' in window),zoomControl:true}).setView([46.325,-70.88],11);

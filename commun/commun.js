@@ -23,27 +23,38 @@
     var vues = [].slice.call(zone.querySelectorAll('[data-vue]')); if (vues.length < 2) return;
     var i = 0, FONDU = 2600, PAUSE = 6500;
     function adresse(v) { return (v.style.backgroundImage.match(/url\(["']?([^"')]+)/) || [])[1]; }
-    function prete(v) { // image chargée ET décodée avant de la montrer
+    function estVideo(v) { return v.tagName === 'VIDEO'; }
+    function prete(v) { // image chargée et décodée, ou vidéo prête à jouer, avant de la montrer
       if (v._prete) return v._prete;
+      if (estVideo(v)) {
+        v._prete = new Promise(function (r) {
+          if (v.readyState >= 3) return r();
+          v.addEventListener('canplay', r, { once: true }); v.addEventListener('error', r, { once: true });
+          v.preload = 'auto'; v.load(); setTimeout(r, 6000);
+        });
+        return v._prete;
+      }
       var im = new Image(); im.src = adresse(v);
       v._prete = im.decode ? im.decode().catch(function () {}) : new Promise(function (r) { im.onload = im.onerror = r; });
       return v._prete;
     }
+    function montre(v) { zone.classList.toggle('ambiance-on', estVideo(v)); if (estVideo(v)) { try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+    function duree(v) { return estVideo(v) ? 8200 : PAUSE; }
     vues[0].classList.add('on');
-    if (reduit) return;
-    prete(vues[1]);
+    if (reduit) { zone.classList.toggle('ambiance-on', estVideo(vues[0])); return; }
+    montre(vues[0]); prete(vues[1]);
     function suivante() {
       var n = (i + 1) % vues.length, avant = vues[i], apres = vues[n];
       prete(apres).then(function () {
         vues.forEach(function (v) { v.classList.remove('avant'); });
         avant.classList.add('avant'); avant.classList.remove('on');
-        apres.classList.add('on'); i = n;
-        setTimeout(function () { avant.classList.remove('avant'); }, FONDU + 200);
+        apres.classList.add('on'); i = n; montre(apres);
+        setTimeout(function () { avant.classList.remove('avant'); if (estVideo(avant)) avant.pause(); }, FONDU + 200);
         prete(vues[(n + 1) % vues.length]);
-        setTimeout(suivante, PAUSE);
+        setTimeout(suivante, duree(apres));
       });
     }
-    setTimeout(suivante, PAUSE);
+    setTimeout(suivante, duree(vues[0]));
   });
 
   /* Bande de photos qui défile seule (contenu doublé pour la boucle) */
