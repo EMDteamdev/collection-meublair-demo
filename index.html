@@ -1,33 +1,167 @@
 <!doctype html>
 <html lang="fr-CA">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Collection Meublair | Trois directions pour le nouveau site</title>
+<title>Collection Meublair | Balançoires et meubles de jardin en cèdre, Saint-Joseph-de-Beauce</title>
+<meta name="description" content="Balançoires, chaises Adirondack et meubles de jardin en cèdre de l’Est, sciés et fabriqués à Saint-Joseph-de-Beauce depuis 1986. Demandez un prix.">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_CA"><meta property="og:site_name" content="Collection Meublair">
+<meta property="og:title" content="Collection Meublair | Balançoires et meubles de jardin en cèdre, Saint-Joseph-de-Beauce"><meta property="og:description" content="Balançoires, chaises Adirondack et meubles de jardin en cèdre de l’Est, sciés et fabriqués à Saint-Joseph-de-Beauce depuis 1986. Demandez un prix."><meta property="og:image" content="img/parasol-champ-m.jpg">
+<meta name="theme-color" content="#15100b">
+<link rel="icon" type="image/png" href="img/logo-brun.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gloock&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#15100b;color:#f5ecda;font:17px/1.55 Figtree,system-ui,sans-serif;display:grid;align-content:center;padding:clamp(22px,4vw,56px)}
-header{text-align:center;margin-bottom:clamp(22px,4vw,44px)}header img{height:120px;margin:0 auto 14px;display:block}
-h1{font:400 clamp(2rem,5vw,3.6rem)/1.05 Gloock,serif;margin:0}h1 em{font-style:normal;color:#e3a857}header p{color:#cdbfa6;margin:12px 0 0}
-main{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1380px;margin:0 auto;width:100%}
-a.dir{position:relative;display:block;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;aspect-ratio:4/5;background:#231810}
-a.dir img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}a.dir:hover img{transform:scale(1.05)}
-a.dir::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,16,11,0) 35%,rgba(21,16,11,.94))}
-a.dir span{position:absolute;inset:auto 0 0 0;z-index:1;padding:22px}a.dir b{display:block;font:400 clamp(1.4rem,2.4vw,2rem)/1.1 Gloock,serif}a.dir small{color:#cdbfa6;font-size:.96rem}
-a.dir i{font-style:normal;color:#e3a857;font-weight:700}
-a.dir:focus-visible,.gestion:focus-visible{outline:2px solid #e3a857;outline-offset:3px}
-.bas{text-align:center;margin-top:26px}.gestion{display:inline-flex;align-items:center;min-height:50px;padding:0 1.4em;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(245,236,218,.45);text-decoration:none;color:inherit;font-weight:600;transition:background .2s}.gestion:hover{background:rgba(245,236,218,.12)}
-@media(max-width:800px){main{grid-template-columns:1fr}a.dir{aspect-ratio:16/10}}
-</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preload" as="image" href="video/balancoire-etang.jpg" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css?v=1">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Collection Meublair", "legalName": "Meubles Plein-Air D.H. inc.", "description": "Fabricant de balançoires et de meubles de jardin en cèdre de l’Est depuis 1986.", "foundingDate": "1986", "telephone": "+1-418-397-4813", "faxNumber": "+1-418-397-5743", "email": "info@collectionmeublair.com", "address": {"@type": "PostalAddress", "streetAddress": "180, rang des Érables Nord", "addressLocality": "Saint-Joseph-de-Beauce", "addressRegion": "QC", "postalCode": "G0S 2V0", "addressCountry": "CA"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "16:30"}], "areaServed": ["Canada", "États-Unis"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Est-ce que le cèdre demande beaucoup d’entretien?", "acceptedAnswer": {"@type": "Answer", "text": "Non, très peu. Laissé naturel, il grisonne avec le temps. Si vous préférez garder une couleur, vous pouvez le teindre; on suggère une teinture écologique."}}, {"@type": "Question", "name": "Combien de temps durent les meubles?", "acceptedAnswer": {"@type": "Answer", "text": "Le cèdre de l’Est a une durée de vie de 10 à 15 ans."}}, {"@type": "Question", "name": "Est-ce que je dois tout assembler?", "acceptedAnswer": {"@type": "Answer", "text": "Les meubles sont livrés préassemblés. L’assemblage qui reste est facile, et le plan est fourni."}}, {"@type": "Question", "name": "Peut-on avoir une balançoire avec un toit?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Plusieurs modèles se font avec ou sans toit. La toile est en textilène : elle résiste aux intempéries et se nettoie facilement."}}, {"@type": "Question", "name": "Livrez-vous en Europe?", "acceptedAnswer": {"@type": "Answer", "text": "En Europe, les meubles Collection Meublair sont distribués par Kebek (kebek.fr)."}}]}]</script>
 </head>
 <body>
-<header><img src="commun/img/logo-creme.png" alt="Collection Meublair"><h1>Trois directions <em>pour le nouveau site</em></h1><p>Même contenu, trois façons de le présenter. Ouvrez-les pour comparer.</p></header>
-<main>
-  <a class="dir" href="a/"><img src="commun/img/parasol-champ-m.jpg" alt=""><span><b><i>A</i> · Le soir au bord du champ</b><small>Vraies photos plein écran, ambiance chaude.</small></span></a>
-  <a class="dir" href="b/"><img src="commun/img/suspendue-arbre-m.jpg" alt=""><span><b><i>B</i> · Le catalogue au soleil</b><small>Fond clair, meubles détourés, vert cèdre.</small></span></a>
-  <a class="dir" href="c/"><img src="commun/img/piles-1-m.jpg" alt=""><span><b><i>C</i> · Du billot à la balançoire</b><small>Le récit de la fabrication, gros logo.</small></span></a>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre" data-barre>
+  <nav class="barre-g" aria-label="Menu principal">
+    <div class="menu-m"><button type="button" class="menu-b" aria-haspopup="true" aria-expanded="false" data-menu>Nos meubles<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="menu-liste"><a href="balancoires-sur-billes.html"><img src="img/p-cadillac-toit.png" alt="" loading="lazy"><span>Balançoires sur billes</span></a><a href="balancoires-suspendues-bancs.html"><img src="img/p-suspendue.png" alt="" loading="lazy"><span>Balançoires suspendues et bancs</span></a><a href="chaises-adirondack.html"><img src="img/p-adirondack.png" alt="" loading="lazy"><span>Chaises</span></a><a href="tables-de-jardin.html"><img src="img/p-table-ovale.png" alt="" loading="lazy"><span>Tables</span></a><a href="jardin-et-rangement.html"><img src="img/p-jardiniere.png" alt="" loading="lazy"><span>Jardin et rangement</span></a></div></div>
+    <a href="usine.html">L’usine</a><a href="contact.html">Nous joindre</a>
+  </nav>
+  <a class="barre-logo" href="index.html" aria-label="Collection Meublair, accueil"><img src="img/logo-creme.png" alt="Collection Meublair" width="1178" height="1083"></a>
+  <div class="barre-d">
+    <a class="barre-tel" href="tel:+14183974813">418 397-4813</a>
+    <a class="btn btn-p" href="#prix">Demander un prix</a>
+    <button type="button" class="burger" data-burger aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="tiroir"><i></i><i></i></button>
+  </div>
+</header>
+<div class="tiroir" id="tiroir" data-tiroir hidden>
+  <nav aria-label="Menu mobile">
+    <a href="index.html" aria-current="page">Accueil</a>
+    <a class="t-fam" href="balancoires-sur-billes.html"><img src="img/p-cadillac-toit.png" alt="">Balançoires sur billes</a><a class="t-fam" href="balancoires-suspendues-bancs.html"><img src="img/p-suspendue.png" alt="">Balançoires suspendues et bancs</a><a class="t-fam" href="chaises-adirondack.html"><img src="img/p-adirondack.png" alt="">Chaises</a><a class="t-fam" href="tables-de-jardin.html"><img src="img/p-table-ovale.png" alt="">Tables</a><a class="t-fam" href="jardin-et-rangement.html"><img src="img/p-jardiniere.png" alt="">Jardin et rangement</a>
+    <a href="usine.html">L’usine</a><a href="contact.html">Nous joindre</a>
+  </nav>
+  <div class="tiroir-bas"><a class="btn" href="#prix" data-ferme>Demander un prix<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-2" href="tel:+14183974813">Appeler le 418 397-4813</a></div>
+</div>
+<main id="contenu">
+<section class="heros" data-diapo>
+  <div class="heros-fond" aria-hidden="true">
+    <video class="vue" data-vue muted loop playsinline preload="auto" poster="video/balancoire-etang.jpg"><source src="video/balancoire-etang-m.mp4" media="(max-width: 700px)" type="video/mp4"><source src="video/balancoire-etang.mp4" type="video/mp4"></video>
+    <video class="vue" data-vue muted loop playsinline preload="none" poster="video/balancoire-pierre.jpg"><source src="video/balancoire-pierre-m.mp4" media="(max-width: 700px)" type="video/mp4"><source src="video/balancoire-pierre.mp4" type="video/mp4"></video>
+    <video class="vue" data-vue muted loop playsinline preload="none" poster="video/balancoire-jardin.jpg"><source src="video/balancoire-jardin-m.mp4" media="(max-width: 700px)" type="video/mp4"><source src="video/balancoire-jardin.mp4" type="video/mp4"></video>
+  </div>
+  <div class="heros-txt">
+    <p class="heros-lieu">Saint-Joseph-de-Beauce, depuis 1986</p>
+    <h1>Le cèdre de la Beauce,<br><em>fait pour se bercer.</em></h1>
+    <p class="heros-sous">Balançoires, chaises Adirondack et meubles de jardin en cèdre de l’Est. On scie le bois, on le façonne et on l’assemble dans notre usine du rang des Érables.</p>
+    <div class="heros-cta">
+      <a class="btn" href="#prix">Demander un prix<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-2" href="#collection">Voir la collection</a>
+    </div>
+  </div>
+  <ul class="heros-faits">
+    <li><strong>1986</strong><span>L’année de nos premières balançoires</span></li>
+    <li><strong>Notre scierie</strong><span>Le cèdre est scié chez nous</span></li>
+    <li><strong>3 marchés</strong><span>Canada, États-Unis et Europe</span></li>
+  </ul>
+  <span class="heros-ambiance">Image d’ambiance</span>
+</section>
+
+<section class="bande-wrap" aria-label="Photos de nos meubles">
+  <div class="bande" data-bande>
+    <img src="img/kiosque-etang-m.jpg" alt="Balançoires et chaises en cèdre sous un kiosque au bord d’un étang" loading="lazy">
+    <img src="img/parasol-arbre-m.jpg" alt="Balançoire avec parasol rouge sous un arbre" loading="lazy">
+    <img src="img/terrasse-ovale-m.jpg" alt="Table ovale et chaises teintes sur une terrasse" loading="lazy">
+    <img src="img/pergola-m.jpg" alt="Balançoire suspendue sous une pergola" loading="lazy">
+    <img src="img/jardin-parasol-m.jpg" alt="Chaises Adirondack avec coussins dans un jardin" loading="lazy">
+    <img src="img/galerie-suspendue-m.jpg" alt="Siège suspendu sur une galerie" loading="lazy">
+    <img src="img/table-champ-m.jpg" alt="Table ovale et quatre chaises dans un champ" loading="lazy">
+    <img src="img/adirondack-grange-m.jpg" alt="Chaise Adirondack devant une grange" loading="lazy">
+  </div>
+</section>
+
+<section class="sec collection" id="collection">
+  <div class="tete" data-rev>
+    <h2>Qu’est-ce qui manque <em>dans votre cour?</em></h2>
+    <p>Ouvrez une famille pour voir tous ses modèles, ou cliquez un modèle : on prépare votre demande de prix.</p>
+  </div>
+  <div class="familles" data-familles></div>
+</section>
+
+<section class="sec cedre" id="cedre">
+  <div class="cedre-video" data-rev>
+    <video data-auto muted loop playsinline preload="none" poster="video/faconnage.jpg">
+      <source src="video/faconnage-m.mp4" media="(max-width: 700px)" type="video/mp4">
+      <source src="video/faconnage.mp4" type="video/mp4">
+    </video>
+    <span class="ambiance">Image d’ambiance</span>
+  </div>
+  <div class="cedre-txt" data-rev>
+    <h2>Pourquoi du cèdre <em>de l’Est?</em></h2>
+    <p class="chapo">Parce qu’il dort dehors sans se plaindre. C’est une essence très résistante, qui demande peu d’entretien.</p>
+    <ul class="points">
+      <li><strong>Il grisonne ou il se teint.</strong> Laissé naturel, il prend une teinte grise avec les années. Vous pouvez aussi le teindre à votre goût.</li>
+      <li><strong>Du bois façonné, pas du bois rond.</strong> Chaque pièce est travaillée pour épouser le dos et rester confortable de longues heures.</li>
+      <li><strong>Aucun traitement chimique.</strong> Du bois naturel. Pour la teinture, on suggère un produit écologique.</li>
+    </ul>
+    <p class="duree"><strong>10 à 15 ans</strong><span>la durée de vie du cèdre de l’Est, laissé dehors</span></p>
+  </div>
+</section>
+
+<section class="sec usine" id="usine">
+  <div class="usine-date" data-rev aria-hidden="true">1986</div>
+  <div class="usine-grille">
+    <div class="usine-txt" data-rev>
+      <h2>De la bille de cèdre <em>à la boîte prête à partir.</em></h2>
+      <p>Meubles Plein-Air D.H. fabrique des balançoires et des meubles de patio en bois depuis 1986. L’entreprise a sa propre usine de sciage : le cèdre arrive en billes et repart en meubles, sous la marque Collection Meublair.</p>
+      <p>Les meubles sont livrés préassemblés, avec le plan d’assemblage dans la boîte.</p>
+      <a class="btn btn-2" href="usine.html">Visiter l’usine</a>
+    </div>
+    <figure class="usine-ph p1" data-rev><img src="img/piles-1-m.jpg" alt="Piles de dossiers de chaises en cèdre dans l’usine" loading="lazy"><figcaption>Dossiers de chaises, prêts à assembler</figcaption></figure>
+    <figure class="usine-ph p2" data-rev><img src="img/atelier-adirondack-m.jpg" alt="Chaise Adirondack avec ottoman dans l’atelier" loading="lazy"><figcaption>Adirondack et ottoman, à l’atelier</figcaption></figure>
+    <figure class="usine-ph p3" data-rev><img src="img/usine-m.jpg" alt="L’usine de Saint-Joseph-de-Beauce" loading="lazy"><figcaption>L’usine du rang des Érables</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec ou" id="ou">
+  <div class="ou-carte" id="carte" role="img" aria-label="Carte de Saint-Joseph-de-Beauce"></div>
+  <div class="ou-txt" data-rev>
+    <h2>Où nous <em>trouver?</em></h2>
+    <address>180, rang des Érables Nord<br>Saint-Joseph-de-Beauce (Québec) G0S 2V0</address>
+    <p class="heures">Bureau ouvert du lundi au vendredi, de 9 h à 16 h 30.</p>
+    <div class="ou-cta">
+      <a class="btn" href="tel:+14183974813">Appeler le 418 397-4813</a>
+      <a class="btn btn-2" href="https://www.google.com/maps/dir/?api=1&destination=180+Rang+des+%C3%89rables+Nord+Saint-Joseph-de-Beauce+QC" target="_blank" rel="noopener">Itinéraire</a>
+    </div>
+    <p class="europe">En Europe? Nos meubles sont distribués par <a href="http://www.kebek.fr" target="_blank" rel="noopener">Kebek</a> (France, Belgique et plusieurs autres pays).</p>
+  </div>
+</section>
+
+<section class="sec faq" id="questions">
+  <div class="tete" data-rev><h2>Ce qu’on nous <em>demande souvent</em></h2></div>
+  <div class="faq-liste" data-rev>
+    <details open><summary>Est-ce que le cèdre demande beaucoup d’entretien?</summary><p>Non, très peu. Laissé naturel, il grisonne avec le temps. Si vous préférez garder une couleur, vous pouvez le teindre; on suggère une teinture écologique.</p></details>
+    <details><summary>Combien de temps durent les meubles?</summary><p>Le cèdre de l’Est a une durée de vie de 10 à 15 ans.</p></details>
+    <details><summary>Est-ce que je dois tout assembler?</summary><p>Les meubles sont livrés préassemblés. L’assemblage qui reste est facile, et le plan est fourni.</p></details>
+    <details><summary>Peut-on avoir une balançoire avec un toit?</summary><p>Oui. Plusieurs modèles se font avec ou sans toit. La toile est en textilène : elle résiste aux intempéries et se nettoie facilement.</p></details>
+    <details><summary>Livrez-vous en Europe?</summary><p>En Europe, les meubles Collection Meublair sont distribués par Kebek (kebek.fr).</p></details>
+  </div>
+</section>
+
+<section class="sec prix" id="prix">
+  <div class="tete" data-rev>
+    <h2>Demandez <em>votre prix</em></h2>
+    <p>Quatre questions. On vous répond avec le prix et les options du modèle choisi.</p>
+  </div>
+  <div data-prix></div>
+</section>
 </main>
-<p class="bas"><a class="gestion" href="gestion/">Voir le tableau de bord des demandes</a></p>
+<footer class="pied">
+  <a href="index.html" aria-label="Accueil"><img src="img/logo-creme.png" alt="Collection Meublair" class="pied-logo" loading="lazy"></a>
+  <div><h3>Nos meubles</h3><p><a href="balancoires-sur-billes.html">Balançoires sur billes</a><br><a href="balancoires-suspendues-bancs.html">Balançoires suspendues et bancs</a><br><a href="chaises-adirondack.html">Chaises</a><br><a href="tables-de-jardin.html">Tables</a><br><a href="jardin-et-rangement.html">Jardin et rangement</a><br></p></div>
+  <div><h3>L’entreprise</h3><p><a href="usine.html">L’usine</a><br><a href="contact.html">Nous joindre</a><br><a href="contact.html#prix">Demander un prix</a><br><a href="confidentialite.html">Politique de confidentialité</a></p></div>
+  <div><h3>Collection Meublair</h3><p>Une marque de Meubles Plein-Air D.H. inc.<br>180, rang des Érables Nord<br>Saint-Joseph-de-Beauce (Québec) G0S 2V0<br><a href="tel:+14183974813">418 397-4813</a> · <a href="mailto:info@collectionmeublair.com">info@collectionmeublair.com</a><br>Lundi au vendredi, 9 h à 16 h 30</p></div>
+  <p class="pied-bas">© 2026 Meubles Plein-Air D.H. inc. · Démonstration préparée par EMD Média · <a href="gestion/">Gestion</a></p>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/catalogue.js?v=1"></script>
+<script src="js/site.js?v=1"></script>
 </body>
 </html>

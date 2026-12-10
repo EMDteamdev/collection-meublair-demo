@@ -13,13 +13,13 @@
       { id: 'd5', date: h(98), nom: 'Lucie Rodrigue', entreprise: '', tel: '418 555-0155', courriel: 'lucie.r@exemple.ca', ville: 'Vallée-Jonction', vehicule: 'Table ovale et 4 chaises #724', img: 'p-table-ovale.png', travaux: ['Quantité : 1', 'Ma cour'], note: '', statut: 'Pipeline' }
     ],
     cartes: [
-      { id: 'c1', nom: 'Camping des Érables', entreprise: 'Camping', vehicule: 'Table à parterre #721', travaux: '6 unités', montant: 0, etape: 0, image: '../commun/img/p-pique-nique.png' },
-      { id: 'c2', nom: 'Lucie Rodrigue', entreprise: '', vehicule: 'Table ovale et 4 chaises #724', travaux: '1 ensemble', montant: 1450, etape: 1, image: '../commun/img/p-table-ovale.png' },
-      { id: 'c3', nom: 'Quincaillerie Fecteau', entreprise: 'Détaillant', vehicule: 'Adirondack #700', travaux: '24 chaises', montant: 5280, etape: 1, image: '../commun/img/p-adirondack.png' },
-      { id: 'c4', nom: 'Marc Giguère', entreprise: '', vehicule: 'Deluxe #500', travaux: 'Avec toit', montant: 2150, etape: 2, image: '../commun/img/p-deluxe.png' },
-      { id: 'c5', nom: 'Résidence du Coteau', entreprise: 'Résidence pour aînés', vehicule: 'Banc sur billes #400', travaux: '4 bancs avec toit', montant: 3960, etape: 3, image: '../commun/img/p-banc-toit.png' },
-      { id: 'c6', nom: 'Sylvie Lessard', entreprise: '', vehicule: 'Confort #375', travaux: 'Toit pointu', montant: 1890, etape: 3, image: '../commun/img/p-confort.png' },
-      { id: 'c7', nom: 'Pépinière du Rang', entreprise: 'Détaillant', vehicule: 'Boîtes à fleurs #708', travaux: '30 ensembles', montant: 2700, etape: 4, image: '../commun/img/p-boites-fleurs.png' }
+      { id: 'c1', nom: 'Camping des Érables', entreprise: 'Camping', vehicule: 'Table à parterre #721', travaux: '6 unités', montant: 0, etape: 0, image: '../img/p-pique-nique.png' },
+      { id: 'c2', nom: 'Lucie Rodrigue', entreprise: '', vehicule: 'Table ovale et 4 chaises #724', travaux: '1 ensemble', montant: 1450, etape: 1, image: '../img/p-table-ovale.png' },
+      { id: 'c3', nom: 'Quincaillerie Fecteau', entreprise: 'Détaillant', vehicule: 'Adirondack #700', travaux: '24 chaises', montant: 5280, etape: 1, image: '../img/p-adirondack.png' },
+      { id: 'c4', nom: 'Marc Giguère', entreprise: '', vehicule: 'Deluxe #500', travaux: 'Avec toit', montant: 2150, etape: 2, image: '../img/p-deluxe.png' },
+      { id: 'c5', nom: 'Résidence du Coteau', entreprise: 'Résidence pour aînés', vehicule: 'Banc sur billes #400', travaux: '4 bancs avec toit', montant: 3960, etape: 3, image: '../img/p-banc-toit.png' },
+      { id: 'c6', nom: 'Sylvie Lessard', entreprise: '', vehicule: 'Confort #375', travaux: 'Toit pointu', montant: 1890, etape: 3, image: '../img/p-confort.png' },
+      { id: 'c7', nom: 'Pépinière du Rang', entreprise: 'Détaillant', vehicule: 'Boîtes à fleurs #708', travaux: '30 ensembles', montant: 2700, etape: 4, image: '../img/p-boites-fleurs.png' }
     ]
   });
   let d;
@@ -35,7 +35,7 @@
   const quand = t => { const m = Math.round((Date.now() - t) / 60e3); return m < 2 ? "à l'instant" : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.round(m / 60)} h` : `il y a ${Math.round(m / 1440)} j`; };
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const toast = m => { const t = $('[data-toast]'); t.textContent = m; t.classList.add('vu'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('vu'), 2200); };
-  const vig = (x, cls = 'vig') => x.img ? `<img class="${cls}" src="../commun/img/${esc(x.img)}" alt="">` : (cls === 'vig' ? '<span class="vig"></span>' : '');
+  const vig = (x, cls = 'vig') => x.img ? `<img class="${cls}" src="../img/${esc(x.img)}" alt="">` : (cls === 'vig' ? '<span class="vig"></span>' : '');
   const badge = () => { const n = d.demandes.filter(x => x.statut === 'Nouvelle').length; $$('[data-badge]').forEach(b => { b.textContent = n; b.hidden = !n; }); };
   $('[data-reset]').addEventListener('click', () => { localStorage.removeItem(CLE); localStorage.removeItem(WEB); location.reload(); });
 
@@ -81,7 +81,7 @@
       $$('[data-photo]', fiche).forEach(b => b.addEventListener('click', () => { const g = $('img.grand', fiche); if (g) { g.src = x.images[+b.dataset.photo]; g.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } $$('[data-photo]', fiche).forEach(o => o.classList.toggle('actif', o === b)); }));
       $$('[data-a]', fiche).forEach(b => b.addEventListener('click', () => {
         const a = b.dataset.a;
-        if (a === 'Pipeline' && !d.cartes.some(c => c.src === x.id)) d.cartes.unshift({ id: 'c' + Date.now(), src: x.id, nom: x.nom, entreprise: x.entreprise, vehicule: x.vehicule, travaux: x.travaux.join(', '), montant: 0, etape: 0, image: x.img ? '../commun/img/' + x.img : '' });
+        if (a === 'Pipeline' && !d.cartes.some(c => c.src === x.id)) d.cartes.unshift({ id: 'c' + Date.now(), src: x.id, nom: x.nom, entreprise: x.entreprise, vehicule: x.vehicule, travaux: x.travaux.join(', '), montant: 0, etape: 0, image: x.img ? '../img/' + x.img : '' });
         if (!(a === 'Rappelée' && x.statut !== 'Nouvelle')) x.statut = a;
         sauve(); rendu(); ouvre(id);
         toast(a === 'Pipeline' ? 'Ajoutée au pipeline, colonne « À rappeler »' : a === 'Archivée' ? 'Demande archivée' : 'Marquée comme rappelée');
