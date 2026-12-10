@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Collection Meublair | Trois directions pour le nouveau site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gloock&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#15100b;color:#f5ecda;font:17px/1.55 Figtree,system-ui,sans-serif;display:grid;align-content:center;padding:clamp(22px,4vw,56px)}
+header{text-align:center;margin-bottom:clamp(22px,4vw,44px)}header img{height:120px;margin:0 auto 14px;display:block}
+h1{font:400 clamp(2rem,5vw,3.6rem)/1.05 Gloock,serif;margin:0}h1 em{font-style:normal;color:#e3a857}header p{color:#cdbfa6;margin:12px 0 0}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1380px;margin:0 auto;width:100%}
+a.dir{position:relative;display:block;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;aspect-ratio:4/5;background:#231810}
+a.dir img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}a.dir:hover img{transform:scale(1.05)}
+a.dir::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,16,11,0) 35%,rgba(21,16,11,.94))}
+a.dir span{position:absolute;inset:auto 0 0 0;z-index:1;padding:22px}a.dir b{display:block;font:400 clamp(1.4rem,2.4vw,2rem)/1.1 Gloock,serif}a.dir small{color:#cdbfa6;font-size:.96rem}
+a.dir i{font-style:normal;color:#e3a857;font-weight:700}
+a.dir:focus-visible,.gestion:focus-visible{outline:2px solid #e3a857;outline-offset:3px}
+.bas{text-align:center;margin-top:26px}.gestion{display:inline-flex;align-items:center;min-height:50px;padding:0 1.4em;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(245,236,218,.45);text-decoration:none;color:inherit;font-weight:600;transition:background .2s}.gestion:hover{background:rgba(245,236,218,.12)}
+@media(max-width:800px){main{grid-template-columns:1fr}a.dir{aspect-ratio:16/10}}
+</style>
+</head>
+<body>
+<header><img src="commun/img/logo-creme.png" alt="Collection Meublair"><h1>Trois directions <em>pour le nouveau site</em></h1><p>Même contenu, trois façons de le présenter. Ouvrez-les pour comparer.</p></header>
+<main>
+  <a class="dir" href="a/"><img src="commun/img/parasol-champ-m.jpg" alt=""><span><b><i>A</i> · Le soir au bord du champ</b><small>Vraies photos plein écran, ambiance chaude.</small></span></a>
+  <a class="dir" href="b/"><img src="commun/img/suspendue-arbre-m.jpg" alt=""><span><b><i>B</i> · Le catalogue au soleil</b><small>Fond clair, meubles détourés, vert cèdre.</small></span></a>
+  <a class="dir" href="c/"><img src="commun/img/piles-1-m.jpg" alt=""><span><b><i>C</i> · Du billot à la balançoire</b><small>Le récit de la fabrication, gros logo.</small></span></a>
+</main>
+<p class="bas"><a class="gestion" href="gestion/">Voir le tableau de bord des demandes</a></p>
+</body>
+</html>
